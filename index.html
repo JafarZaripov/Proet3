@@ -1,0 +1,786 @@
+```html
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sensorika IT O'quv Markazi - Frontend, Python va Kompyuter Savodxonligi kurslari">
+    <title>Sensorika IT O'quv Markazi</title>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #007bff, #00c4b4);
+            color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo img {
+            width: 40px;
+            height: 40px;
+        }
+
+        .logo span {
+            font-size: 24px;
+            font-weight: 600;
+            text-transform: uppercase;
+            animation: warpAnimation 2s infinite;
+        }
+
+        @keyframes warpAnimation {
+            0% { transform: scale(1) skew(0deg); }
+            50% { transform: scale(1.1) skew(5deg, 5deg); }
+            100% { transform: scale(1) skew(0deg); }
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            flex: 1;
+            margin: 0 20px;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .search-bar button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            color: white;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .header-actions a {
+            text-decoration: none;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+        }
+
+        .header-actions a:hover {
+            text-decoration: underline;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        .hero-section {
+            text-align: center;
+            padding: 50px 0;
+            background: linear-gradient(135deg, #007bff, #00c4b4);
+            color: white;
+            border-radius: 10px;
+        }
+
+        .page-title {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .register-btn {
+            background: linear-gradient(135deg, #007bff, #00c4b4);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .register-btn:hover {
+            background: linear-gradient(135deg, #0056b3, #009688);
+            transform: translateY(-2px);
+        }
+
+        .ai-assistant-section {
+            margin-top: 50px;
+            padding: 30px;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .ai-assistant-section input {
+            width: 100%;
+            max-width: 600px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .ai-assistant-section button {
+            background: linear-gradient(135deg, #007bff, #00c4b4);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .ai-assistant-section button:hover {
+            background: linear-gradient(135deg, #0056b3, #009688);
+        }
+
+        .ai-response {
+            margin-top: 20px;
+            text-align: left;
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .top-students {
+            margin-top: 50px;
+        }
+
+        .top-students h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .full-list {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .full-list:hover {
+            text-decoration: underline;
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            height: 380px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .card-img-container {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-img {
+            transform: scale(1.05);
+        }
+
+        .new-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: #e74c3c;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 2;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card-body {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-name {
+            font-weight: 600;
+            font-size: 18px;
+            margin-bottom: 8px;
+            text-align: center;
+            color: #2c3e50;
+            line-height: 1.3;
+        }
+
+        .card-desc {
+            font-size: 14px;
+            color: #666;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .stars {
+            display: flex;
+            justify-content: center;
+            gap: 3px;
+            margin-top: 10px;
+        }
+
+        .star {
+            color: #ffd700;
+            font-size: 18px;
+        }
+
+        .price-section {
+            margin-top: 50px;
+            padding: 30px;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .price-section h2 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .price-list {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .price-item {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            width: 200px;
+            transition: transform 0.3s ease;
+        }
+
+        .price-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .price-item h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .price-item p {
+            font-size: 18px;
+            font-weight: 600;
+            color: #e60000;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 20px;
+            width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: black;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #007bff, #00c4b4);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #0056b3, #009688);
+            transform: translateY(-2px);
+        }
+
+        .login-section {
+            max-width: 400px;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .login-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .forgot-password {
+            display: block;
+            text-align: center;
+            margin-top: 10px;
+            color: #007bff;
+            text-decoration: none;
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        .video-section {
+            margin-top: 30px;
+        }
+
+        .video-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .video-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .video-card video {
+            width: 100%;
+            height: auto;
+        }
+
+        .video-card h3 {
+            padding: 15px;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #f9f9f9;
+            margin-top: 50px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                padding: 10px;
+            }
+            
+            .search-bar {
+                margin: 10px 0;
+                width: 100%;
+            }
+            
+            .header-actions {
+                width: 100%;
+                justify-content: flex-end;
+                margin-top: 10px;
+            }
+            
+            .card-container {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 20px;
+            }
+            
+            .card {
+                height: 360px;
+            }
+            
+            .card-img-container {
+                height: 180px;
+            }
+            
+            .price-list {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .price-item {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .modal-content {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-container">
+           
+                <img src="https://sensorika.uz/templates/Default/images/logo.png" alt="Sensorika Logo">
+                
+       
+            <div class="search-bar">
+                <input type="text" placeholder="Qidirish..." aria-label="Kurslarni qidirish">
+                <button aria-label="Qidirish"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="header-actions">
+                <a onclick="showPage('index')">Bosh Sahifa</a>
+                <a onclick="showPage('login')">Shaxsiy Kabinet</a>
+                <a onclick="showPage('videos')">Video Darslar</a>
+                <a onclick="showPage('ai')">AI Yordamchi</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container" id="mainContent">
+        <div id="indexPage">
+            <section class="hero-section">
+                <h1 class="page-title">O'qimoqchiman!</h1>
+                <a href="#" class="register-btn" id="registerBtn">Ro'yxatdan o'tish</a>
+            </section>
+
+            <section class="top-students">
+                <h2>Top O'quvchilarimiz</h2>
+                <a href="#" class="full-list">To'liq ro'yxat</a>
+                <div class="card-container" id="studentList"></div>
+            </section>
+
+            <section class="price-section">
+                <h2>Kurs Narxlari</h2>
+                <div class="price-list">
+                    <div class="price-item">
+                        <h3>Frontend</h3>
+                        <p>600,000 so'm</p>
+                    </div>
+                    <div class="price-item">
+                        <h3>Kompyuter Savodxonligi</h3>
+                        <p>500,000 so'm</p>
+                    </div>
+                    <div class="price-item">
+                        <h3>Python</h3>
+                        <p>700,000 so'm</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="loginPage" style="display: none;">
+            <section class="login-section">
+                <h2>Kirish</h2>
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="username">Login:</label>
+                        <input type="text" id="username" name="username" placeholder="Login kiriting" required aria-required="true">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Parol:</label>
+                        <input type="password" id="password" name="password" placeholder="Parolni kiriting" required aria-required="true">
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" name="remember"> Meni eslab qol
+                        </label>
+                    </div>
+                    <button type="submit" class="submit-btn">Kirish</button>
+                    <a href="#" class="forgot-password">Parolni unutdingizmi?</a>
+                </form>
+            </section>
+        </div>
+
+        <div id="videosPage" style="display: none;">
+            <section class="video-section">
+                <h1>Video Darslarni Ko'rish</h1>
+                <div class="video-gallery">
+                    <div class="video-card">
+                        <video controls>
+                            <source src="assets/videos/sample-video.mp4" type="video/mp4">
+                            Brauzeringiz video teglarini qo‘llab-quvvatlamaydi.
+                        </video>
+                        <h3>Frontend: Kirish</h3>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="aiPage" style="display: none;">
+            <section class="ai-assistant-section">
+                <h2>AI Yordamchi</h2>
+                <p>Kod yozish yoki IT bo'yicha savollaringizni bering!</p>
+                <input type="text" id="aiQuery" placeholder="Masalan: HTML navbar qanday qilinadi?">
+                <button onclick="askAI()">Javob olish</button>
+                <div id="aiResponse" class="ai-response"></div>
+            </section>
+        </div>
+    </main>
+
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Ro'yxatdan o'tish</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="name">Ismingiz</label>
+                    <input type="text" id="name" name="name" placeholder="Ismingizni kiriting" required aria-required="true">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="Email kiriting" required aria-required="true">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Telefon raqamingiz</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+998 XX XXX XX XX" required aria-required="true">
+                </div>
+                <div class="form-group">
+                    <label for="course">Kurs tanlang</label>
+                    <select id="course" name="course" required aria-required="true">
+                        <option value="" disabled selected>-- Tanlang --</option>
+                        <option value="Frontend">Frontend</option>
+                        <option value="Kompyuter Savodxonligi">Kompyuter Savodxonligi</option>
+                        <option value="Python">Python</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">Ro'yxatdan o'tish</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>Powered by HOLLINOP</p>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            document.getElementById('indexPage').style.display = pageId === 'index' ? 'block' : 'none';
+            document.getElementById('loginPage').style.display = pageId === 'login' ? 'block' : 'none';
+            document.getElementById('videosPage').style.display = pageId === 'videos' ? 'block' : 'none';
+            document.getElementById('aiPage').style.display = pageId === 'ai' ? 'block' : 'none';
+        }
+
+        const registerBtn = document.getElementById('registerBtn');
+        const registerModal = document.getElementById('registerModal');
+        const closeBtn = document.querySelector('.close');
+        const registerForm = document.getElementById('registerForm');
+        const loginForm = document.getElementById('loginForm');
+
+        if (registerBtn && registerModal) {
+            registerBtn.addEventListener('click', () => {
+                registerModal.style.display = 'block';
+            });
+        }
+
+        if (closeBtn) {
+            closeBtn.addEventListener('click', () => {
+                registerModal.style.display = 'none';
+            });
+        }
+
+        if (registerModal) {
+            window.addEventListener('click', (event) => {
+                if (event.target === registerModal) {
+                    registerModal.style.display = 'none';
+                }
+            });
+        }
+
+        if (registerForm) {
+            registerForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const phone = document.getElementById('phone').value;
+                const course = document.getElementById('course').value;
+
+                if (!/^\+998\d{9}$/.test(phone)) {
+                    alert('Telefon raqami +998 bilan boshlanishi va 9 ta raqamdan iborat bo‘lishi kerak!');
+                    return;
+                }
+
+                if (!/\S+@\S+\.\S+/.test(email)) {
+                    alert('Iltimos, to‘g‘ri email manzilini kiriting!');
+                    return;
+                }
+
+                alert(`Ro'yxatdan o'tish muvaffaqiyatli!\nIsm: ${name}\nEmail: ${email}\nTelefon: ${phone}\nKurs: ${course}`);
+                registerForm.reset();
+                registerModal.style.display = 'none';
+            });
+        }
+
+        if (loginForm) {
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+
+                if (username && password) {
+                    alert('Kirish muvaffaqiyatli!');
+                    loginForm.reset();
+                } else {
+                    alert('Iltimos, barcha maydonlarni to‘ldiring!');
+                }
+            });
+        }
+
+        async function askAI() {
+            const query = document.getElementById('aiQuery').value;
+            const responseDiv = document.getElementById('aiResponse');
+            responseDiv.innerText = 'Javob yuklanmoqda...';
+
+            setTimeout(() => {
+                if (query.toLowerCase().includes('navbar')) {
+                    responseDiv.innerText = `HTML navbar yaratish uchun quyidagi kodni ishlatishingiz mumkin:\n\n<nav style="background: #007bff; padding: 10px;">\n  <a href="#" style="color: white; margin-right: 20px;">Bosh Sahifa</a>\n  <a href="#" style="color: white;">Kurslar</a>\n</nav>`;
+                } else {
+                    responseDiv.innerText = `Sizning savolingiz: "${query}". Iltimos, aniqroq savol bering yoki haqiqiy AI API ulang!`;
+                }
+            }, 1000);
+        }
+
+        const students = [
+            { name: "Sevinova Jasmina", course: "Kompyuter Savodxonligi", rating: 5, new: true, img: "https://sensorika.uz/uploads/posts/2023-10/1697973590_img_20231021_180042-copy.jpg" },
+            { name: "Muhiddinova Laylo", course: "Kompyuter Savodxonligi", rating: 4, new: true, img: "https://sensorika.uz/uploads/posts/2023-10/1697083986_photo_2023-10-12_08-50-03-2.jpg" },
+            { name: "Soyibov Sardorbek", course: "Kompyuter Savodxonligi", rating: 5, new: true, img: "https://sensorika.uz/uploads/posts/2024-05/1716373978_photo_37_2024-05-22_14-45-36.jpg" },
+            { name: "Karimov Shohjaxon", course: "Kompyuter Savodxonligi", rating: 4, new: true, img: "https://sensorika.uz/uploads/posts/2023-04/1680875922_photo_2023-04-06_20-14-41-2.jpg" },
+            { name: "Jafar Zaripov", course: "Kompyuter Savodxonligi", rating: 4, new: true, img: "https://sensorika.uz/uploads/posts/2025-03/1741849193_photo_75_2025-03-13_11-32-57.jpg" },
+            { name: "Eshmurodov Amirbek", course: "Kompyuter Savodxonligi", rating: 5, new: true, img: "https://sensorika.uz/uploads/posts/2024-04/1713930271_photo_57_2024-04-24_08-15-51.jpg" },
+            { name: "Axmedov Sarvar", course: "Kompyuter Savodxonligi", rating: 5, new: true, img: "https://sensorika.uz/uploads/posts/2024-02/1707108198_photo_2024-02-05_09-07-27.jpg" },
+            { name: "Toshp'o'latov Ulug‘bek", course: "Kompyuter Savodxonligi", rating: 5, new: true, img: "https://sensorika.uz/uploads/posts/2024-04/1713929637_photo_39_2024-04-24_08-15-51.jpg" },
+            { name: "Jamoliddinov Salohiddin", course: "Frontend", rating: 5, new: true, img: "https://sensorika.uz/uploads/posts/2024-06/1719032249_img_1541-kopirovat.jpg" },
+            { name: "Malikov Xondamir", course: "Kompyuter Savodxonligi", rating: 5, new: true, img: "https://sensorika.uz/uploads/posts/2024-11/1731131705_img_3843-kopirovat.jpg" },
+            { name: "Xolmurodov Farhod", course: "Kompyuter Savodxonligi", rating: 5, new: false, img: "https://sensorika.uz/uploads/posts/2023-09/1693541597_photo_2023-08-31_19-57-28.jpg" },
+            { name: "Sanakulova Zarina", course: "Kompyuter Savodxonligi", rating: 5, new: false, img: "https://sensorika.uz/uploads/posts/2023-06/1685676373_photo_2023-06-01_21-33-53.jpg" },
+            { name: "Umurzoqov Sarvar", course: "Python", rating: 5, new: false, img: "https://sensorika.uz/uploads/posts/2025-05/1747640218_img_7652-kopirovat.jpg" },
+            { name: "Eshonqulov Saidazim", course: "Kompyuter Savodxonligi", rating: 5, new: false, img: "https://sensorika.uz/uploads/posts/2023-10/1697008455_photo_2023-10-10_12-38-30-2.jpg" },
+            { name: "Ahtamov Jonibek", course: "Kompyuter Savodxonligi", rating: 5, new: false, img: "https://sensorika.uz/uploads/posts/2023-03/1677727761_photo_2023-03-01_16-28-10-2.jpg" }
+        ];
+
+        const studentList = document.getElementById('studentList');
+        if (studentList) {
+            students.forEach(student => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                const imgSrc = student.img.trim();
+                card.innerHTML = `
+                    <div class="card-img-container">
+                        <img src="${imgSrc}" alt="${student.name}" class="card-img" onerror="this.style.objectPosition='center'; this.src='https://via.placeholder.com/300x200?text=Student+Photo'">
+                        ${student.new ? '<span class="new-badge">NEW</span>' : ''}
+                    </div>
+                    <div class="card-body">
+                        <div>
+                            <h3 class="card-name">${student.name}</h3>
+                            <p class="card-desc">${student.course} bitiruvchisi</p>
+                        </div>
+                        <div class="stars">
+                            ${'<span class="star">★</span>'.repeat(student.rating)}
+                            ${'<span class="star">☆</span>'.repeat(5 - student.rating)}
+                        </div>
+                    </div>
+                `;
+                studentList.appendChild(card);
+            });
+        }
+
+        showPage('index');
+    </script>
+</body>
+</html>
+```
